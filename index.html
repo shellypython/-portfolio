@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苏歆甜 · 活动策划作品集</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        /* 全局字体与配色 温柔粉+米白时尚体系 */
+        body {
+            background-color: #F9F6F1;
+            color: #4A4442;
+            font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+            line-height: 1.7;
+        }
+        h1, h2, h3, h4 {
+            font-family: "Noto Serif SC", serif;
+            font-weight: 500;
+        }
+        /* 顶部导航栏 */
+        header {
+            width: 100%;
+            padding: 20px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #E9E2DB;
+            position: sticky;
+            top: 0;
+            background: #F9F6F1;
+            z-index: 99;
+        }
+        .page-title {
+            font-size: 24px;
+            letter-spacing: 1px;
+            color: #4A4442;
+        }
+        .nav-menu a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: #7A7270;
+            font-size: 15px;
+            transition: 0.3s ease;
+        }
+        .nav-menu a:hover {
+            color: #D89AA6;
+        }
+        /* 页面容器 */
+        .container {
+            width: 94%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        /* 活动区域：电脑端两栏并排 */
+        .activity-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        /* 单个活动卡片 统一样式 */
+        .case-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0.04);
+            height: 100%;
+        }
+        .case-tag {
+            font-size: 13px;
+            color: #D89AA6;
+            letter-spacing: 0.8px;
+            margin-bottom: 12px;
+        }
+        .case-title {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            color: #4A4442;
+            cursor: pointer;
+            display: inline-block;
+            position: relative;
+        }
+        /* 醒目引导标签 */
+        .case-title::after {
+            content: "🔗 点击查看策划案";
+            font-size: 14px;
+            color: #D89AA6;
+            font-weight: 500;
+            background-color: #F2EBE4;
+            padding: 3px 10px;
+            border-radius: 12px;
+            position: absolute;
+            left: 0;
+            bottom: -26px;
+            white-space: nowrap;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .case-subtitle {
+            font-size: 17px;
+            color: #887F7D;
+            margin: 32px 0 28px;
+        }
+        .case-slogan {
+            border-left: 2px solid #F2D8DC;
+            padding-left: 16px;
+            font-size: 16px;
+            color: #6B6361;
+            margin-bottom: 30px;
+        }
+        .section-label {
+            font-size: 14px;
+            color: #948A88;
+            margin: 30px 0 12px;
+            display: block;
+            letter-spacing: 0.5px;
+        }
+        /* 基础折叠条目（活动简述） */
+        .fold-item {
+            border-bottom: 1px solid #E9E2DB;
+            padding: 15px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .fold-item h4 {
+            font-size: 17px;
+            color: #5A5250;
+        }
+        .fold-icon {
+            font-size: 20px;
+            color: #B4A8A6;
+            transition: 0.3s;
+        }
+        .fold-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            color: #6B6361;
+            font-size: 15px;
+            padding-left: 4px;
+        }
+        .fold-content.active {
+            max-height: 320px;
+            padding: 12px 0 18px;
+        }
+        /* 数据统计栏 */
+        .data-row {
+            display: flex;
+            gap: 25px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .data-item {
+            flex: 1;
+            min-width: 80px;
+            text-align: center;
+        }
+        .data-item .num {
+            font-size: 28px;
+            font-weight: 500;
+            color: #D89AA6;
+            font-family: "Noto Serif SC";
+        }
+        .data-item .text {
+            font-size: 12px;
+            color: #887F7D;
+            margin-top: 3px;
+        }
+        /* 链接区域 */
+        .link-wrap {
+            margin-top: 16px;
+            padding: 14px;
+            background: #F2EBE4;
+            border-radius: 6px;
+        }
+        .link-desc {
+            font-size: 13px;
+            color: #887F7D;
+            margin-bottom: 6px;
+        }
+        .link-box {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .full-link {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid #F2D8DC;
+            color: #4A4442;
+            font-size: 13px;
+            border-radius: 4px;
+            word-break: break-all;
+            background: #fff;
+        }
+        .copy-btn {
+            padding: 8px 14px;
+            background: #F2D8DC;
+            border: none;
+            color: #4A4442;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+        .copy-btn:hover {
+            background: #D89AA6;
+            color: #fff;
+        }
+        .copy-tip {
+            font-size: 12px;
+            color: #67B977;
+            margin-top: 4px;
+            display: none;
+        }
+        /* Vibe Coding 板块 */
+        .vibe-title-wrap {
+            margin-bottom: 30px;
+        }
+        .vibe-main-title {
+            font-size: 40px;
+            color: #4A4442;
+            margin-bottom: 10px;
+        }
+        .vibe-desc {
+            max-width: 100%;
+            color: #7A7270;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        .vibe-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .vibe-card {
+            background: #F2EBE4;
+            border-radius: 8px;
+            padding: 25px;
+            transition: transform 0.3s ease;
+        }
+        .vibe-card:hover {
+            transform: translateY(-3px);
+        }
+        .card-text-area h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #4A4442;
+        }
+        .card-text-area p {
+            color: #6B6361;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+        .tag-group span {
+            display: inline-block;
+            font-size: 12px;
+            padding: 4px 10px;
+            border: 1px solid #F2D8DC;
+            color: #D89AA6;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            border-radius: 20px;
+        }
+        /* 策划案弹窗 - 长文本专属样式 */
+        .doc-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0.4);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        .doc-modal-content {
+            width: 92%;
+            max-width: 1100px;
+            height: 90vh;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 30px rgba(0,0,0.15);
+        }
+        .doc-modal-head {
+            padding: 16px 24px;
+            background: #F2D8DC;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .doc-modal-head h3 {
+            color: #4A4442;
+            font-size: 18px;
+        }
+        .close-modal {
+            background: transparent;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #4A4442;
+            line-height: 1;
+            transition: 0.2s;
+        }
+        .close-modal:hover {
+            color: #D89AA6;
+        }
+        /* 策划案正文容器 - 长文本排版核心 */
+        .doc-body {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        .doc-body h2 {
+            font-size: 26px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #E9E2DB;
+        }
+        .doc-body h3 {
+            font-size: 20px;
+            margin: 25px 0 12px;
+            color: #D89AA6;
+        }
+        .doc-body h4 {
+            font-size: 17px;
+            margin: 18px 0 8px;
+        }
+        .doc-body p {
+            font-size: 15px;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        /* 表格美化 */
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        .doc-table th, .doc-table td {
+            border: 1px solid #E9E2DB;
+            padding: 10px;
+            text-align: left;
+        }
+        .doc-table th {
+            background-color: #F2EBE4;
+        }
+        .doc-table tr:hover {
+            background-color: #F9F6F1;
+        }
+        /* 列表样式 */
+        .doc-ul, .doc-ol {
+            margin: 12px 0 12px 25px;
+        }
+        .doc-li {
+            margin-bottom: 8px;
+        }
+        /* 移动端适配 */
+        @media (max-width: 1024px) {
+            .activity-container {
+                grid-template-columns: 1fr;
+            }
+            .vibe-grid {
+                grid-template-columns: 1fr;
+            }
+            .case-title {
+                font-size: 36px;
+            }
+            .doc-body {
+                padding: 20px;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-menu a {
+                margin-left: 15px;
+                font-size: 14px;
+            }
+            .container {
+                padding: 30px 0;
+            }
+            .case-card {
+                padding: 20px;
+            }
+            .case-title {
+                font-size: 28px;
+            }
+            .link-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .copy-btn {
+                width: 100%;
+            }
+            .doc-table th, .doc-table td {
+                padding: 6px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- 顶部导航栏 -->
+<header>
+    <div class="page-title">苏歆甜 · 活动策划作品集</div>
+    <div class="nav-menu">
+        <a href="#activity">活动策划</a>
+        <a href="#vibe">Vibe Coding</a>
+    </div>
+</header>
+
+<div class="container">
+    <!-- 活动策划区域：已调换顺序 第一个为女巫活动，第二个为清明活动 -->
+    <div id="activity" class="activity-container">
+        <!-- 案例一：情绪炼金术：女巫的解药实验室（前置） -->
+        <div class="case-card">
+            <div class="case-tag">Case 01 | 心理体验 · 线下互动闯关</div>
+            <h1 class="case-title" onclick="openDocModal('doc2')">情绪炼金术</h1>
+            <p class="case-subtitle">女巫的解药实验室 趣味体验活动</p>
+            <p class="case-slogan">用轻松的闯关游戏，直面日常情绪，给自己一份温柔治愈</p>
+
+            <span class="section-label">活动思考</span>
+            <p>心理健康科普常常偏严肃刻板，大家参与积极性不高。于是我换了一种思路，用奇幻趣味的线下闯关形式包装情绪疏导内容，弱化说教感，让大家在玩乐、互动的过程中，正视自身的压力与情绪问题。</p>
+
+            <span class="section-label">落地细节</span>
+            <div class="fold-item" onclick="toggleFold(this)">
+                <h4>场景与氛围打造</h4>
+                <span class="fold-icon">+</span>
+            </div>
+            <div class="fold-content">
+                围绕“女巫解忧铺”的趣味主题布置全场，搭配特色道具、主题装扮，统一整体视觉风格，打造沉浸式活动场景。从场地分区、道具摆放，到现场氛围把控，每一处细节都贴合活动主题，增强参与者的代入感。
+            </div>
+            <div class="fold-item" onclick="toggleFold(this)">
+                <h4>互动玩法设计</h4>
+                <span class="fold-icon">+</span>
+            </div>
+            <div class="fold-content">
+                设计四大连贯的闯关环节，原创情绪测试题目、特色道具与专属饮品配方。玩法兼顾单人体验与组队互动，既有自我情绪探索的环节，也有寻找同伴的趣味挑战，兼顾不同性格参与者的体验感受。
+            </div>
+            <div class="fold-item" onclick="toggleFold(this)">
+                <h4>线上宣传传播</h4>
+                <span class="fold-icon">+</span>
+            </div>
+            <div class="fold-content">
+                提前发布宣传推文预热，搭配转发、点赞、创意征集等互动玩法，调动线上热度。推文收获了不错的传播数据，也为活动吸引了大量参与者，现场产出的趣味素材也适合在社交平台二次分发。
+            </div>
+
+            <div class="link-wrap">
+                <p class="link-desc">官方宣传推文链接（点击复制）：</p>
+                <div class="link-box">
+                    <input type="text" class="full-link" value="https://mp.weixin.qq.com/s/1_N36j46CK3fhj7OUN5kJg" readonly>
+                    <button class="copy-btn" onclick="copyLink(this)">复制链接</button>
+                </div>
+                <div class="copy-tip">✅ 链接已复制成功</div>
+            </div>
+
+            <div class="data-row">
+                <div class="data-item">
+                    <div class="num">5200+</div>
+                    <div class="text">阅读量</div>
+                </div>
+                <div class="data-item">
+                    <div class="num">760+</div>
+                    <div class="text">点赞</div>
+                </div>
+                <div class="data-item">
+                    <div class="num">180+</div>
+                    <div class="text">转发</div>
+                </div>
+                <div class="data-item">
+                    <div class="num">4关</div>
+                    <div class="text">闯关</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 案例二：春风物语·手作清明（后置） -->
+        <div class="case-card">
+            <div class="case-tag">Case 02 | 传统文化 · 非遗手作体验</div>
+            <h1 class="case-title" onclick="openDocModal('doc1')">春风物语·手作清明</h1>
+            <p class="case-subtitle">清明主题非遗手作系列活动</p>
+            <p class="case-slogan">揉一团春日青团，绘一纸乘风纸鸢，在动手间读懂清明韵味</p>
+
+            <span class="section-label">活动思考</span>
+            <p>清明承载着古老的民俗文化，但对当下年轻人来说，大多只停留在节日认知，很少有机会亲身接触传统习俗。我希望跳出单纯的知识宣讲，用“美食+手工”这种轻松的形式，让大家沉浸式感受节日氛围，近距离了解非遗纸鸢文化。</p>
+
+            <span class="section-label">落地细节</span>
+            <div class="fold-item" onclick="toggleFold(this)">
+                <h4>全流程统筹</h4>
+                <span class="fold-icon">+</span>
+            </div>
+            <div class="fold-content">
+                从前期策划方案撰写、物料清单梳理，到线上宣传、报名统计，再到现场落地执行，全程独立跟进。结合活动规模挑选性价比物料，把整体预算严格控制在350元以内，做到每一份物资都物尽其用。
+            </div>
+            <div class="fold-item" onclick="toggleFold(this)">
+                <h4>环节设计</h4>
+                <span class="fold-icon">+</span>
+            </div>
+            <div class="fold-content">
+                整体流程循序渐进，先通过趣味小讲堂科普清明习俗、青团与纸鸢的历史，再分组带领大家制作青团、手绘纸鸢。同时提前规划应急预案，遇到阴雨、大风天气，就取消户外放飞环节，改为室内作品展示，保证活动顺利开展。
+            </div>
+            <div class="fold-item" onclick="toggleFold(this)">
+                <h4>后期沉淀</h4>
+                <span class="fold-icon">+</span>
+            </div>
+            <div class="fold-content">
+                活动结束后整理现场照片、视频素材，编辑校园回顾推文。这次活动积累了节日类手作活动的完整执行经验，形成了可复用的活动模板，方便后续同类型活动参考使用。
+            </div>
+
+            <div class="data-row">
+                <div class="data-item">
+                    <div class="num">60+</div>
+                    <div class="text">参与人次</div>
+                </div>
+                <div class="data-item">
+                    <div class="num">350元</div>
+                    <div class="text">总预算</div>
+                </div>
+                <div class="data-item">
+                    <div class="num">4大</div>
+                    <div class="text">体验环节</div>
+                </div>
+                <div class="data-item">
+                    <div class="num">1篇</div>
+                    <div class="text">回顾推文</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vibe Coding 创意项目板块 -->
+    <div id="vibe">
+        <div class="vibe-title-wrap">
+            <h2 class="vibe-main-title">Vibe Coding</h2>
+            <p class="vibe-desc">结合创意想法与轻量化编程，打造趣味交互工具，探索策划之外的创意表达形式，适配社交平台传播特性。</p>
+        </div>
+        <div class="vibe-grid">
+            <!-- 项目1：四季型人测试网页 -->
+            <div class="vibe-card">
+                <div class="card-text-area">
+                    <h3>四季型人测试网页</h3>
+                    <p>针对穿搭色彩选择的痛点制作的趣味测试工具，支持上传照片预览不同色系上身效果，根据色彩偏好分析个人穿搭风格，玩法轻松有趣，契合小红书穿搭、美妆主流内容赛道。</p>
+                    <div class="tag-group">
+                        <span>趣味测试</span>
+                        <span>交互工具</span>
+                        <span>社交传播</span>
+                    </div>
+                    <div class="link-wrap">
+                        <p class="link-desc">小红书项目链接（点击复制）：</p>
+                        <div class="link-box">
+                            <input type="text" class="full-link" value="http://xhslink.com/o/7B5pOvKxAV3" readonly>
+                            <button class="copy-btn" onclick="copyLink(this)">复制链接</button>
+                        </div>
+                        <div class="copy-tip">✅ 链接已复制成功</div>
+                    </div>
+                </div>
+            </div>
+            <!-- 项目2：工作日志养成器 -->
+            <div class="vibe-card">
+                <div class="card-text-area">
+                    <h3>工作日志养成器</h3>
+                    <p>解决日常记录、工作总结难题的实用工具，区分对外汇报和私人反思两大模块，搭配可视化养成、成就解锁等趣味玩法，让枯燥的记录工作变得更有仪式感。</p>
+                    <div class="tag-group">
+                        <span>效率工具</span>
+                        <span>趣味交互</span>
+                        <span>日常记录</span>
+                    </div>
+                    <div class="link-wrap">
+                        <p class="link-desc">小红书项目链接（点击复制）：</p>
+                        <div class="link-box">
+                            <input type="text" class="full-link" value="http://xhslink.com/o/4iKncnJRw22" readonly>
+                            <button class="copy-btn" onclick="copyLink(this)">复制链接</button>
+                        </div>
+                        <div class="copy-tip">✅ 链接已复制成功</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 弹窗1：情绪炼金术：女巫的解药实验室 完整策划文案 -->
+<div class="doc-modal" id="doc2">
+    <div class="doc-modal-content">
+        <div class="doc-modal-head">
+            <h3>情绪炼金术：女巫的解药实验室 — 完整策划案</h3>
+            <button class="close-modal" onclick="closeDocModal('doc2')">×</button>
+        </div>
+        <div class="doc-body">
+            <h2>情绪炼金术：女巫的解药实验室</h2>
+            <p style="color:#D89AA6;font-weight:bold;">——文史哲为爱发电组</p>
+            <p>团队成员：韦方宁、苏歆甜、陈滢、李木子、李炜杰、于津悦、张龙宇</p>
+
+            <h3>一、活动主题</h3>
+            <p>本活动以“情绪炼金术”为隐喻，引导参与者化身“情绪炼金师”，在“女巫解忧铺”的情境中，通过互动闯关、能量测试、解药调配等环节，直面学业压力、人际困扰等现实情绪挑战，将焦虑、内耗等负面情绪视为可转化的“原始材料”，通过游戏和互动过程将其“炼制”为积极心态与心理韧性。活动以“探索情绪转化”为路径，以“共筑健康中国”为愿景，构建起从个体到群体的心理健康赋能闭环，让心理健康教育真正“活起来”“落下去”。</p>
+
+            <h3>二、活动背景</h3>
+            <p>在“健康中国”战略的指引下，心理健康日益成为社会关注的焦点。为积极响应国家号召，提升公众对情绪管理的认知与重视，我们特别策划了“情绪炼金术：女巫的解药实验室”主题活动。本次活动以“女巫的解药”为创意框架，将心理调适知识融入趣味性的闯关体验中，引导参与者看见情绪、接纳情绪、转化情绪。通过互动式情绪测试、能量值量化、解药配方定制等环节，帮助学生在轻松有趣的氛围中探索情绪的奥秘，学会有效管理情绪，掌握情绪管理的实用技巧，加强心理健康服务体系建设，提升全民心理健康素养。</p>
+
+            <h3>三、活动目的与意义</h3>
+            <ol class="doc-ol">
+                <li class="doc-li">提升情绪认知：通过活动，使参与者了解情绪的多样性及其对个人行为、健康的影响，增强情绪自我觉察能力。</li>
+                <li class="doc-li">促进情绪管理：通过互动环节，引导参与者学习有效的情绪调节技巧，帮助他们在面对压力和挑战时保持积极心态。</li>
+                <li class="doc-li">增强社交互动：活动设计注重团队合作与交流，促进参与者之间的相互理解和支持，增强支持感与共鸣感，构建良好的人际关系网络，营造温暖互助的校园心理氛围。</li>
+                <li class="doc-li">营造健康氛围：通过轻松愉快的活动氛围，传递健康生活的理念，鼓励大家关注自身及他人的心理健康，共同营造健康向上的社会环境。</li>
+            </ol>
+
+            <h3>四、活动时间与地点</h3>
+            <h4>活动时间</h4>
+            <p>2026年5月23日（周六）或 5月24日（周日）16:30-19:00（视参与热度可延至19:30）</p>
+            <p>注：具体日期待定，根据场地申请情况调整，如有星光集市等其他活动，则错峰一天（可提前至22日晚上）；选择周末傍晚时段，避开课程高峰，便于同学放松参与；活动时长为2小时，留1小时弹性缓冲。</p>
+            <h4>活动地点</h4>
+            <p>仙林校区炜华体育场（便于布置情绪石、答题区、解药调配台、同盟互动区）</p>
+            <p>备用场地：如下雨或因天黑不便开展活动，可移至南青报告厅内/报告厅外备用空地</p>
+            <p>注：需提前向陈刚老师提交心理中心盖章后的表格，确认当天无大型考试或活动冲突。建议 5月12日前完成场地预申请，5月15日前确定活动地点。</p>
+
+            <h3>五、活动流程</h3>
+            <h4>流程一：命运抉择</h4>
+            <p>亲爱的情绪炼金师们，欢迎来到我们女巫解忧铺。你有勇气与我们的女巫大人来场心灵博弈吗？尝试与她心有灵犀，产生情感共鸣，助力她情绪归位吧。</p>
+            <p>现在，在你面前的是由女巫大人十种心境各自剥离凝结而成的灵石实体，每个灵石都藏着女巫心境的碎片。你需要在情绪关键词+情景描述的指引下，解读情绪灵石背后的深意，在十款灵石中做出选择。如若成功匹配，可直通解药配方环节并获得专属特调饮品；匹配失败则进入能量炼金环节。</p>
+            <table class="doc-table">
+                <tr>
+                    <th>序号</th>
+                    <th>情绪石名称</th>
+                    <th>情绪关键词</th>
+                    <th>情景解读</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>白水晶</td>
+                    <td>通透</td>
+                    <td>熬了三天三夜终于解开那个烦人的客户诅咒，天亮时泡了杯茶，突然觉得——原来最累的不是施法，是终于能停下来喘口气。</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>紫水晶</td>
+                    <td>怅然</td>
+                    <td>整理药柜翻到前任送的水晶瓶，里面还残留着当年一起调的安神香，味道没变，只是配方早就忘了。</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>黄水晶</td>
+                    <td>着急</td>
+                    <td>顾客催着要爱情药水，坩埚却在这时候冒黑烟，我一边手忙脚乱一边默念：再催我就给你下泻药。</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>黑曜石</td>
+                    <td>孤单</td>
+                    <td>万圣节别的女巫都出去聚会了，我一个人守着铺子刷手机，朋友圈全是合照，我拍了张黑猫的照片配文“今天也很热闹”。</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>粉晶</td>
+                    <td>心动</td>
+                    <td>隔壁搬来个新邻居，我假装路过他家门口三次，第四次直接撞了上去——别问，问就是占卜失误。</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>蓝纹石</td>
+                    <td>低落</td>
+                    <td>下雨天没生意，我坐在柜台后面数蜘蛛网，不是不能用法术清理，就是突然觉得……算了，让它挂着吧。</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>蓝萤石</td>
+                    <td>纠结</td>
+                    <td>两个顾客同时预约，一个要转运一个要复仇，我盯着日程表发呆半小时——选哪个都会得罪另一个，这比我高考还难。</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>绿萤石</td>
+                    <td>生涩</td>
+                    <td>第一次对徒弟说“做得不错”，话出口别扭得像念错咒语，最后补了句“别骄傲，下次把草药称准”——夸人比施法难多了。</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>磷灰石</td>
+                    <td>心疼</td>
+                    <td>老主顾又来买忘情水，我知道她根本没放下，但规矩是不能多问。收钱的时候多塞了颗糖，希望她今晚能睡好点。</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>七彩矿</td>
+                    <td>混乱</td>
+                    <td>一边回消息骂供应商缺货，一边给哭哭啼啼的客人递纸巾，一边还要防着黑猫打翻坩埚——女巫也是打工人，情绪主打一个乱七八糟。</td>
+                </tr>
+            </table>
+
+            <h4>流程二：能量炼金</h4>
+            <p>在命运抉择环节未成功的参与者，可进入本环节参与情绪测试。参与者完成10道情境题，根据选择获得对应分数，最终总分划分不同能量区间，匹配对应基础款解药。</p>
+            <p><strong>能量炼金 · 十道情绪试炼</strong></p>
+            <p>试炼者须知：请想象自己正站在女巫的解忧小屋里，烛光摇曳，药草飘香。每一道情境都是女巫对你的心灵试探，请选择最贴合自身的答案。</p>
+            <ol class="doc-ol">
+                <li class="doc-li"><strong>女巫的镜子【情绪基调】</strong>：灰黑色(0分)、暗蓝色(2.5分)、淡绿色(5分)、暖黄色(7.5分)、亮金色(10分)</li>
+                <li class="doc-li"><strong>沉睡的坩埚【睡眠健康】</strong>：几乎不冒泡(0分)、偶尔冒大泡(2.5分)、中等气泡(5分)、细小气泡(7.5分)、沸腾星河(10分)</li>
+                <li class="doc-li"><strong>深夜的自处【孤独适应力】</strong>：低落落泪(0分)、越刷越失落(2.5分)、平静自处(5分)、享受独处(7.5分)、欢乐互动(10分)</li>
+                <li class="doc-li"><strong>失灵的魔法【心理韧性】</strong>：彻底放弃(0分)、满心挫败(2.5分)、短暂休息(5分)、复盘重试(7.5分)、越挫越勇(10分)</li>
+                <li class="doc-li"><strong>黑猫的来信【积极情绪】</strong>：记不清(0分)、数月前(2.5分)、几周前(5分)、几天前(7.5分)、今日有(10分)</li>
+                <li class="doc-li"><strong>旧物箱的秘密【怀旧情绪】</strong>：难受逃离(0分)、陷入低落(2.5分)、平静感慨(5分)、微笑怀念(7.5分)、温暖欣喜(10分)</li>
+                <li class="doc-li"><strong>会占卜的水晶【负面情绪调节】</strong>：拒绝面对(0分)、刻意逃避(2.5分)、接纳情绪(5分)、主动疏导(7.5分)、和解调整(10分)</li>
+                <li class="doc-li"><strong>打翻的解药【情绪控制】</strong>：情绪失控(0分)、久久难过(2.5分)、默默清理(5分)、快速重做(7.5分)、乐观看待(10分)</li>
+                <li class="doc-li"><strong>请求延期【压力管理】</strong>：默默放弃(0分)、硬撑承压(2.5分)、犹豫请求(5分)、坦诚沟通(7.5分)、主动提议休息(10分)</li>
+                <li class="doc-li"><strong>最后一道考验【悦纳情绪】</strong>：消除全部(0分)、消除悲伤(2.5分)、消除愤怒(5分)、消除焦虑(7.5分)、全部保留(10分)</li>
+            </ol>
+
+            <h4>流程三：解药领取</h4>
+            <p>直通参与者可根据自身性格（I/E人格）选择专属特调饮品；能量炼金参与者根据总分区间领取对应基础饮品。一人仅限免费领取一杯，续杯收取3元成本费。</p>
+            <p><strong>专属特调名称&配方</strong></p>
+            <table class="doc-table">
+                <tr>
+                    <th>序号</th>
+                    <th>名称</th>
+                    <th>配方</th>
+                    <th>关键词</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>桃气显眼包</td>
+                    <td>白桃味气泡水+茉莉绿茶+养乐多</td>
+                    <td>热情开朗</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>橙风破浪局</td>
+                    <td>橙子味气泡水+雪碧+西柚水溶C</td>
+                    <td>敢闯敢拼</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>乌龙反卷计划</td>
+                    <td>乌龙茶+旺仔牛奶+葡萄气泡水</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>快乐不NG</td>
+                    <td>可乐味气泡水+养乐多+柠檬味气泡水</td>
+                    <td>完美主义</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>朋克养生杯</td>
+                    <td>红茶+纯牛奶+柠檬味气泡水</td>
+                    <td>边熬夜边锻炼</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>恋爱脑上头</td>
+                    <td>白桃味气泡水+养乐多+雪碧</td>
+                    <td>比较感性</td>
+                </tr>
+            </table>
+            <p><strong>基础款饮品（按能量区间划分）</strong></p>
+            <ol class="doc-ol">
+                <li class="doc-li"><strong>赛博充电桩（0%）</strong>：雪碧 + 浓缩西柚水溶C + 养乐多 | 适用状态：麻木、不在状态</li>
+                <li class="doc-li"><strong>佛系续命水（1%-20%）</strong>：西柚水溶C + 茉莉绿茶 | 适用状态：极度疲惫压抑</li>
+                <li class="doc-li"><strong>躺平快乐水（21%-40%）</strong>：柠檬味气泡水 + 旺仔牛奶 | 适用状态：低落焦虑</li>
+                <li class="doc-li"><strong>旺仔摸鱼饮（41%-60%）</strong>：旺仔牛奶+乌龙茶 | 适用状态：情绪平稳、偶尔焦虑</li>
+                <li class="doc-li"><strong>牛马回血剂（61%-80%）</strong>：可乐气泡水+橙子气泡水 | 适用状态：心态积极、有压力</li>
+                <li class="doc-li"><strong>高光时刻饮（81%-100%）</strong>：葡萄气泡水+雪碧+养乐多 | 适用状态：活力满满</li>
+            </ol>
+
+            <h4>流程四：炼金师同盟</h4>
+            <p>参与者根据饮品类型分组互动，同时开启“能量配对”玩法：寻找能量值相加等于100的搭档，前10组配对成功的参与者可领取精美明信片礼品。</p>
+            <ol class="doc-ol">
+                <li class="doc-li">水晶共鸣区：按饮品分组，借助桌游互动、分享活动感悟。</li>
+                <li class="doc-li">能量虹桥：寻找互补搭档，完成配对赢取奖品。</li>
+            </ol>
+
+            <h3>六、人员分工</h3>
+            <table class="doc-table">
+                <tr>
+                    <th>任务阶段</th>
+                    <th>工作内容</th>
+                    <th>所需人数</th>
+                    <th>完成节点</th>
+                </tr>
+                <tr>
+                    <td>活动前</td>
+                    <td>场地、音响、桌游等物资借用</td>
+                    <td>3</td>
+                    <td>5月12日前完成场地申请，5月20日前完成物资筹备</td>
+                </tr>
+                <tr>
+                    <td>活动前</td>
+                    <td>推文撰写、海报设计美化</td>
+                    <td>2</td>
+                    <td>5月18日前</td>
+                </tr>
+                <tr>
+                    <td>活动前</td>
+                    <td>物资采购</td>
+                    <td>2</td>
+                    <td>5月20日前（冰块活动当天采购）</td>
+                </tr>
+                <tr>
+                    <td>活动中</td>
+                    <td>命运抉择环节执行</td>
+                    <td>1</td>
+                    <td>活动当日</td>
+                </tr>
+                <tr>
+                    <td>活动中</td>
+                    <td>能量测试环节执行</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>活动中</td>
+                    <td>解药领取环节执行</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>活动中</td>
+                    <td>炼金师同盟环节执行</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td>活动中</td>
+                    <td>机动值守+摄影记录</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td>活动后</td>
+                    <td>PPT制作、视频剪辑</td>
+                    <td>2</td>
+                    <td>待定</td>
+                </tr>
+                <tr>
+                    <td>活动后</td>
+                    <td>总结文稿、复盘推文撰写</td>
+                    <td>2-3</td>
+                    <td>待定</td>
+                </tr>
+            </table>
+
+            <h3>七、经费预算</h3>
+            <table class="doc-table">
+                <tr>
+                    <th>物资名称</th>
+                    <th>单价</th>
+                    <th>数量</th>
+                    <th>总价</th>
+                    <th>备注</th>
+                </tr>
+                <tr>
+                    <td>10种天然矿石</td>
+                    <td>10.05元</td>
+                    <td>1套</td>
+                    <td>10.05元</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>奶茶杯</td>
+                    <td>0.271元</td>
+                    <td>200个</td>
+                    <td>54.2元</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>趣味捏捏礼品</td>
+                    <td>4.8元</td>
+                    <td>6个</td>
+                    <td>28.8元</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>冰块</td>
+                    <td>6.5元/750g</td>
+                    <td>7份</td>
+                    <td>45.5元</td>
+                    <td>线下门店采购</td>
+                </tr>
+                <tr>
+                    <td>元气森林气泡水</td>
+                    <td>29.03元/10瓶</td>
+                    <td>2箱</td>
+                    <td>58.06元</td>
+                </tr>
+                <tr>
+                    <td>乌龙茶</td>
+                    <td>20.91元/15瓶</td>
+                    <td>2箱</td>
+                    <td>41.82元</td>
+                </tr>
+                <tr>
+                    <td>原味味全</td>
+                    <td>45.9元/10瓶</td>
+                    <td>10瓶</td>
+                    <td>45.8元</td>
+                </tr>
+                <tr>
+                    <td>旺仔牛奶</td>
+                    <td>31.81元/12盒</td>
+                    <td>1箱</td>
+                    <td>31.81元</td>
+                </tr>
+                <tr>
+                    <td>雪碧</td>
+                    <td>27.9元/12瓶</td>
+                    <td>1箱</td>
+                    <td>27.9元</td>
+                </tr>
+                <tr>
+                    <td>果立方</td>
+                    <td>34.1元/10瓶</td>
+                    <td>2箱</td>
+                    <td>68.2元</td>
+                </tr>
+                <tr>
+                    <td>纪念明信片</td>
+                    <td>0.15元</td>
+                    <td>30张</td>
+                    <td>4元</td>
+                </tr>
+                <tr>
+                    <td>女巫主题装扮</td>
+                    <td>19.8元</td>
+                    <td>2套</td>
+                    <td>39.6元</td>
+                </tr>
+                <tr>
+                    <td colspan="4">合计：450.54元</td>
+                    <td>剩余经费用于海报打印等宣传工作</td>
+                </tr>
+            </table>
+
+            <h3>八、应急预案</h3>
+            <h4>（一）恶劣天气应急预案</h4>
+            <p>炜华体育场为露天场地，活动前一日密切关注天气预报。遇小雨、雷雨天气，至少提前4小时通过社群、推文通知活动延期；强风天气提前加固摊位、背景板，超高架体及时拆除，防范倾倒风险。</p>
+            <h4>（二）夜间照明与电力预案</h4>
+            <p>提前勘察场地灯光，额外准备3台充电LED灯，重点保障答题区、饮品调配区照明安全。</p>
+            <h4>（三）人员秩序与物品管理</h4>
+            <p>使用警戒线划分活动区域，安排秩序员分流人群；场地设立失物招领处，防范物品丢失。</p>
+            <h4>（四）突发医疗预案</h4>
+            <p>提前确认校园医疗点位置，参与者出现擦伤、身体不适等情况，第一时间转移至平坦区域，并联系校园医护人员。</p>
+
+            <h3>九、注意事项</h3>
+            <ol class="doc-ol">
+                <li class="doc-li">食品卫生：饮品原料全程密封保存，现场配备手套、纸巾，主动询问参与者食物过敏情况。</li>
+                <li class="">环境保护：活动结束全员清理场地，不留垃圾杂物。</li>
+                <li class="doc-li">音量管控：19:30之后调低音响音量，避免扰民。</li>
+                <li class="doc-li">物资管理：所有采购物品保留票据，专人负责物资交接，防止丢失。</li>
+                <li class="doc-li">宣传规则：转发、点赞推文可获得活动参与资格，评论区开展饮品命名征集，点赞靠前用户可领取礼品。</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<!-- 弹窗2：春风物语·手作清明 完整策划文案 -->
+<div class="doc-modal" id="doc1">
+    <div class="doc-modal-content">
+        <div class="doc-modal-head">
+            <h3>“春风物语·手作清明” — 清明非遗手作体验系列策划案</h3>
+            <button class="close-modal" onclick="closeDocModal('doc1')">×</button>
+        </div>
+        <div class="doc-body">
+            <h2>“春风物语·手作清明”</h2>
+            <p style="color:#D89AA6;font-weight:bold;">——清明非遗手作体验系列活动</p>
+            <p>活动时间：2026年4月4日或4月5日</p>
+            <p>活动地点：历史学院院办</p>
+
+            <h3>方案一：青团手作 + 手绘纸鸢</h3>
+            <h4>一、活动背景与目的</h4>
+            <p>清明节放纸鸢是传承千年的习俗，古人认为放飞风筝可以“放晦气”，迎祥纳福。结合青团制作与纸鸢手绘，让参与者在揉捏春天的味道的同时，用画笔描绘心中的春天，最后将愿望放飞蓝天，实现从舌尖到心灵的沉浸式文化体验。</p>
+
+            <h4>二、活动概况</h4>
+            <ul class="doc-ul">
+                <li class="doc-li">建议时长：2.5小时（含户外放飞30分钟）</li>
+                <li class="doc-li">参与人数：15-20人左右</li>
+                <li class="doc-li">场地要求：室内操作区（青团制作+绘画）+ 户外开阔场地；雨天取消户外放飞环节</li>
+            </ul>
+
+            <h4>三、活动流程</h4>
+            <table class="doc-table">
+                <tr>
+                    <th>时间</th>
+                    <th>环节内容</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>14:00-14:10</td>
+                    <td>签到入场</td>
+                    <td>核对参与人员信息</td>
+                </tr>
+                <tr>
+                    <td>14:10-14:30</td>
+                    <td>清明小讲堂</td>
+                    <td>播放青团制作教学视频，讲解清明民俗</td>
+                </tr>
+                <tr>
+                    <td>14:30-15:30</td>
+                    <td>手作青团+品尝</td>
+                    <td>分组动手制作传统青团</td>
+                </tr>
+                <tr>
+                    <td>15:30-16:00</td>
+                    <td>手绘纸鸢</td>
+                    <td>使用丙烯颜料在空白纸鸢上创作</td>
+                </tr>
+                <tr>
+                    <td>16:00-16:30</td>
+                    <td>户外放飞（可选）</td>
+                    <td>集体放飞风筝、合影留念</td>
+                </tr>
+            </table>
+
+            <h4>四、物料清单</h4>
+            <ul class="doc-ul">
+                <li class="doc-li">青团区：青团全套材料包（线上采购）</li>
+                <li class="doc-li">纸鸢区：纸鸢材料包、学院自有水彩笔</li>
+            </ul>
+
+            <h3>方案二：青团手作 + 竹编风铃</h3>
+            <h4>一、活动背景与目的</h4>
+            <p>清明时节春风拂柳，竹编风铃摇曳出清脆声响，是“听春”的最佳载体。竹编作为国家级非遗，与清明“气清景明”的精神相契。通过制作竹编风铃，参与者不仅能学习传统技艺，还能在风铃竹片上书写寄语，让春风传递思念与祝福。</p>
+
+            <h4>二、活动概况</h4>
+            <ul class="doc-ul">
+                <li class="doc-li">建议时长：2.5小时</li>
+                <li class="doc-li">场地要求：纯室内操作区，工位配备照明</li>
+            </ul>
+
+            <h4>三、活动流程</h4>
+            <table class="doc-table">
+                <tr>
+                    <th>时间</th>
+                    <th>环节内容</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>14:00-14:10</td>
+                    <td>签到入场</td>
+                </tr>
+                <tr>
+                    <td>14:10-14:30</td>
+                    <td>清明小讲堂</td>
+                    <td>播放青团制作视频</td>
+                </tr>
+                <tr>
+                    <td>14:30-15:30</td>
+                    <td>手作青团及品尝</td>
+                </tr>
+                <tr>
+                    <td>15:30-16:30</td>
+                    <td>竹编风铃制作+集体合影</td>
+                </tr>
+            </table>
+
+            <h4>四、物料清单</h4>
+            <ul class="doc-ul">
+                <li class="doc-li">青团区：同方案一</li>
+                <li class="doc-li">竹编风铃区：竹编风铃材料包（线上采购）</li>
+            </ul>
+
+            <h3>六、预算说明</h3>
+            <h4>方案一 总预算：300-350元</h4>
+            <ol class="doc-ol">
+                <li class="doc-li">青团材料包（可做60个）：100元</li>
+                <li class="doc-li">青团纸托盘100个：5元</li>
+                <li class="doc-li">一次性手套100只：5元</li>
+                <li class="doc-li">和面盆4个：40元</li>
+                <li class="doc-li">纸鸢材料包15-20份：150-200元</li>
+            </ol>
+
+            <h4>方案二 总预算：300-350元</h4>
+            <ol class="doc-li">
+                <li class="doc-li">青团相关物料：同方案一</li>
+                <li class="doc-li">竹编风铃材料包15-20份：150-200元</li>
+            </ol>
+            <p style="margin-top:20px;text-align:right;">撰写人：苏歆甜</p>
+        </div>
+    </div>
+</div>
+
+<!-- 交互脚本 -->
+<script>
+    // 折叠面板展开/收起（活动简述）
+    function toggleFold(el) {
+        const content = el.nextElementSibling;
+        const icon = el.querySelector('.fold-icon');
+        content.classList.toggle('active');
+        icon.innerText = content.classList.contains('active') ? '−' : '+';
+    }
+
+    // 打开策划案弹窗
+    function openDocModal(id) {
+        document.getElementById(id).style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    // 关闭策划案弹窗
+    function closeDocModal(id) {
+        document.getElementById(id).style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    // 一键复制链接
+    function copyLink(btn) {
+        const input = btn.previousElementSibling;
+        const tip = btn.parentElement.nextElementSibling;
+        input.select();
+        document.execCommand('copy');
+        tip.style.display = 'block';
+        setTimeout(() => {
+            tip.style.display = 'none';
+        }, 2000);
+    }
+
+    // 点击弹窗遮罩层关闭
+    window.onclick = function(e) {
+        if(e.target.classList.contains('doc-modal')){
+            e.target.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    }
+</script>
+</body>
+</html>
